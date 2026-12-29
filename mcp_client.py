@@ -6,6 +6,7 @@ import certifi
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 
 # ==========================================
@@ -46,9 +47,22 @@ WEATHER_ENV["OPENWEATHER_API_KEY"] = (
 # LLM
 # ==========================================
 
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=GROQ_API_KEY
+if not GROQ_API_KEY:
+    raise ValueError(
+        "GROQ_API_KEY is missing. Add it to your .env file before starting the app."
+    )
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("GEMINI_API_KEY is missing")
+
+# Shared LLM instance used by backend.py and extract_destination().
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.5-flash",
+    google_api_key=GEMINI_API_KEY,
+    temperature=0.3,
+    max_output_tokens=2048
 )
 
 
