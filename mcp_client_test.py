@@ -33,6 +33,7 @@ async def get_all_tools():
         print(tool.name)
 
 
+
 # This retuns tavily_search tool object
 tavily_search_tool = None
 
@@ -54,6 +55,8 @@ async def get_tavily_search_tool():
     )
 
 
+
+# This function can be used to call the tavily_search tool with a query in backend.py
 async def tavily_mcp_search(query: str):
     await get_tavily_search_tool()
     result = await tavily_search_tool.ainvoke(
@@ -61,5 +64,5 @@ async def tavily_mcp_search(query: str):
             "query": query
         }
     )
-
     return result
+    # print(result)
