@@ -610,6 +610,7 @@ workflow.add_edge("guardrail_blocked", END)
 _connection = psycopg.connect(
     DATABASE_URL,
     autocommit=True,
+    prepare_threshold=0,
     row_factory=dict_row,
 )
 _checkpointer = PostgresSaver(_connection)
